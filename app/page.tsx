@@ -1,32 +1,45 @@
 
-import Image from "next/image";
-import Link from "next/link";
+const photos = [
+  "500359534_1164848165661936_658575131856201415_n.jpg",
+  "504931301_1163872999092786_5620053379623588830_n.jpg",
+  "559373641_1263059715840780_3748133943284482144_n.jpg",
+  "577863462_1293261549487263_2111523763985881419_n.jpg",
+  "587995919_1306348621511889_4234175160807595174_n.jpg",
+  "594065870_1315684647244953_2942400281493887684_n.jpg",
+  "595465366_1315682380578513_4521536068886580976_n.jpg",
+  "615084859_1344038767742874_442454637981646366_n.jpg",
+  "615570099_1344036481076436_4877719100399246482_n.jpg",
+  "615582361_1344037007743050_5396507717928602318_n.jpg",
+  "626920544_1363831699096914_8534227005521155908_n.jpg",
+  "668719923_1416383783841705_5260505885122193786_n.jpg",
+  "672216340_1422247076588709_1337619271413435593_n.jpg",
+];
 
 const facilities = [
   {
     icon: "📚",
-    title: "विद्यालय पुस्तकालय",
-    description: "पठनपाठन, अध्ययन तथा ज्ञान अभिवृद्धिका लागि पुस्तकालय।",
+    title: "पुस्तकालय",
+    description: "अध्ययन, पठनपाठन तथा ज्ञान अभिवृद्धिका लागि पुस्तकालय।",
   },
   {
-    icon: "🏟️",
+    icon: "⚽",
     title: "खेलमैदान",
-    description: "खेलकुद, शारीरिक विकास र विद्यार्थीको प्रतिभा प्रस्फुटनका लागि।",
+    description: "खेलकुद, शारीरिक विकास र प्रतिभा प्रस्फुटनका लागि खेलमैदान।",
   },
   {
     icon: "🔬",
     title: "विज्ञान प्रयोगशाला",
-    description: "प्रयोगात्मक सिकाइ तथा वैज्ञानिक सोच विकासका लागि।",
+    description: "प्रयोगात्मक सिकाइ र वैज्ञानिक सोच विकासका लागि प्रयोगशाला।",
   },
   {
     icon: "💻",
     title: "कम्प्युटर प्रयोगशाला",
-    description: "सूचना प्रविधि तथा कम्प्युटरसम्बन्धी व्यावहारिक ज्ञानका लागि।",
+    description: "सूचना प्रविधि तथा कम्प्युटरसम्बन्धी व्यावहारिक ज्ञान।",
   },
   {
-    icon: "🚰",
+    icon: "💧",
     title: "खानेपानी सुविधा",
-    description: "विद्यार्थी तथा विद्यालय परिवारका लागि खानेपानीको सुविधा।",
+    description: "विद्यार्थी तथा विद्यालय परिवारका लागि खानेपानी सुविधा।",
   },
   {
     icon: "🎓",
@@ -37,197 +50,193 @@ const facilities = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-gray-800">
-      {/* Header */}
-      <header className="bg-white shadow-md">
-        <div className="max-w-7xl mx-auto px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <Image
+    <main>
+      <div className="top-strip">
+        <div className="container top-strip-inner">
+          <span>श्री जनता माध्यमिक विद्यालय</span>
+          <span>खुदुनाबारी, अर्जुनधारा–३, झापा</span>
+        </div>
+      </div>
+
+      <header className="site-header">
+        <div className="container nav-wrap">
+          <a className="brand" href="#home">
+            <img
               src="/472311420_1044016231078464_8829769530092664857_n.jpg"
               alt="विद्यालयको लोगो"
-              width={85}
-              height={85}
-              className="object-contain"
             />
-            <div>
-              <h1 className="text-xl md:text-2xl font-bold text-blue-900">
-                श्री जनता माध्यमिक विद्यालय
-              </h1>
-              <p className="text-sm text-gray-600">
-                खुदुनाबारी, अर्जुनधारा–३, झापा, नेपाल
-              </p>
-            </div>
-          </div>
+            <span>
+              <strong>श्री जनता माध्यमिक विद्यालय</strong>
+              <small>खुदुनाबारी, झापा</small>
+            </span>
+          </a>
 
-          <Link
-            href="/login"
-            className="bg-blue-800 hover:bg-blue-900 text-white px-6 py-3 rounded-lg font-semibold"
-          >
-            विद्यालय पोर्टल लगइन
-          </Link>
+          <nav className="main-nav">
+            <a href="#home">गृहपृष्ठ</a>
+            <a href="#about">हाम्रो विद्यालय</a>
+            <a href="#facilities">सुविधाहरू</a>
+            <a href="#gallery">तस्बिरहरू</a>
+            <a href="#contact">सम्पर्क</a>
+          </nav>
+
+          <a className="nav-cta" href="#contact">सम्पर्क गर्नुहोस् ↗</a>
         </div>
-
-        <nav className="bg-blue-900 text-white">
-          <div className="max-w-7xl mx-auto px-5 py-3 flex flex-wrap gap-6 text-sm">
-            <a href="#home" className="hover:text-yellow-300">गृहपृष्ठ</a>
-            <a href="#about" className="hover:text-yellow-300">विद्यालय परिचय</a>
-            <a href="#history" className="hover:text-yellow-300">ऐतिहासिक पृष्ठभूमि</a>
-            <a href="#facilities" className="hover:text-yellow-300">हाम्रा सुविधाहरू</a>
-            <a href="#teachers" className="hover:text-yellow-300">हाम्रा शिक्षकहरू</a>
-          </div>
-        </nav>
       </header>
 
-      {/* Hero */}
-      <section
-        id="home"
-        className="bg-gradient-to-r from-blue-950 to-blue-700 text-white"
-      >
-        <div className="max-w-7xl mx-auto px-5 py-24 text-center">
-          <p className="text-yellow-300 font-semibold mb-4">
-            ज्ञान, अनुशासन र उत्कृष्टताको प्रतिबद्धता
+      <section className="hero" id="home">
+        <div className="hero-image">
+          <img
+            src="/899737776_1614346887378726_4253599577611905804_n.jfif"
+            alt="विद्यालयका शिक्षकहरूको सामूहिक तस्बिर"
+          />
+        </div>
+        <div className="hero-overlay" />
+        <div className="container hero-content">
+          <span className="eyebrow">ज्ञान • अनुशासन • उज्ज्वल भविष्य</span>
+          <h1>
+            शिक्षाको उज्यालोबाट
+            <br />
+            <span>भविष्य निर्माण</span>
+          </h1>
+          <p>
+            सिकाइ, सिर्जनशीलता र सकारात्मक सोचको विकास गर्दै
+            सक्षम, जिम्मेवार र आत्मविश्वासी नागरिक निर्माण गर्ने हाम्रो
+            शैक्षिक यात्रा।
           </p>
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">
-            श्री जनता माध्यमिक विद्यालय
-          </h2>
-          <p className="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
-            गुणस्तरीय शिक्षा, नैतिक मूल्य र व्यावहारिक सीपमार्फत
-            सक्षम, सिर्जनशील र जिम्मेवार नागरिक निर्माण हाम्रो लक्ष्य।
-          </p>
-          <div className="mt-9">
-            <Link
-              href="/login"
-              className="inline-block bg-yellow-400 hover:bg-yellow-500 text-blue-950 font-bold px-8 py-3 rounded-lg"
-            >
-              विद्यालय पोर्टलमा प्रवेश गर्नुहोस्
-            </Link>
+          <div className="hero-actions">
+            <a className="btn-primary" href="#about">हाम्रो विद्यालय जान्नुहोस् ↗</a>
+            <a className="btn-outline" href="#gallery">तस्बिरहरू हेर्नुहोस्</a>
+          </div>
+        </div>
+        <div className="hero-bottom">
+          <span>SHREE JANATA SECONDARY SCHOOL</span>
+          <span>खुदुनाबारी, अर्जुनधारा–३, झापा</span>
+        </div>
+      </section>
+
+      <section className="welcome-section section-pad" id="about">
+        <div className="container welcome-grid">
+          <div className="section-heading">
+            <span className="section-kicker">हाम्रो परिचय</span>
+            <h2>शिक्षा, संस्कार र <span>सम्भावनाको केन्द्र</span></h2>
+            <div className="heading-line" />
+          </div>
+          <div className="welcome-copy">
+            <p>
+              श्री जनता माध्यमिक विद्यालय, खुदुनाबारी, अर्जुनधारा–३, झापा
+              यस क्षेत्रको शैक्षिक विकासमा महत्वपूर्ण योगदान पुर्‍याउँदै
+              आएको एक सामुदायिक शैक्षिक संस्था हो।
+            </p>
+            <p>
+              विद्यालयले विद्यार्थीहरूमा ज्ञान, सीप, अनुशासन, सिर्जनशीलता
+              र सामाजिक जिम्मेवारीको भावना विकास गर्ने उद्देश्यका साथ
+              आफ्नो शैक्षिक यात्रा अघि बढाउँदै आएको छ।
+            </p>
+            <a className="text-link" href="#facilities">हाम्रा सुविधाहरू हेर्नुहोस् ↗</a>
           </div>
         </div>
       </section>
 
-      {/* About */}
-      <section id="about" className="py-16 px-5">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-bold text-blue-900 text-center mb-8">
-            हाम्रो विद्यालयको परिचय
-          </h2>
-          <div className="text-gray-700 text-lg leading-9 text-justify space-y-5">
-            <p>
-              श्री जनता माध्यमिक विद्यालय, खुदुनाबारी, अर्जुनधारा–३,
-              झापा यस क्षेत्रको शैक्षिक विकासमा महत्वपूर्ण योगदान
-              पुर्‍याउँदै आएको एक सामुदायिक शैक्षिक संस्था हो।
-              वि.सं. २०१२ सालमा स्थापना भएको यस विद्यालयले लामो
-              समयदेखि यस क्षेत्रका बालबालिका तथा युवाहरूलाई
-              शिक्षाको अवसर प्रदान गर्दै आएको छ।
-            </p>
-            <p>
-              विद्यालयले ज्ञान, सीप, अनुशासन, नैतिकता र सामाजिक
-              उत्तरदायित्वलाई शिक्षाको महत्वपूर्ण आधारका रूपमा
-              आत्मसात् गर्दै आएको छ। विद्यार्थीको सर्वाङ्गीण विकास,
-              सिर्जनशीलता, नेतृत्व क्षमता र व्यावहारिक सीप विकासमा
-              विद्यालयले जोड दिँदै आएको छ।
-            </p>
+      <section className="facilities-section section-pad" id="facilities">
+        <div className="container">
+          <div className="center-heading">
+            <span className="section-kicker">हाम्रा सुविधाहरू</span>
+            <h2>सिकाइलाई सहज बनाउने <span>सुविधाहरू</span></h2>
+            <p>विद्यार्थीको सिकाइ, विकास र प्रतिभा प्रस्फुटनका लागि उपलब्ध सुविधाहरू।</p>
           </div>
-        </div>
-      </section>
 
-      {/* History */}
-      <section id="history" className="bg-blue-50 py-16 px-5">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-bold text-blue-900 text-center mb-8">
-            हाम्रो ऐतिहासिक पृष्ठभूमि
-          </h2>
-          <div className="text-gray-700 text-lg leading-9 text-justify space-y-5">
-            <p>
-              वि.सं. २०१२ मा स्थापना भएको श्री जनता माध्यमिक विद्यालय
-              खुदुनाबारी क्षेत्रको शैक्षिक इतिहाससँग जोडिएको संस्था हो।
-              यस विद्यालयले विभिन्न पुस्ताका विद्यार्थीहरूलाई शिक्षित,
-              सचेत र जिम्मेवार नागरिकका रूपमा विकास गर्न योगदान
-              पुर्‍याउँदै आएको छ।
-            </p>
-            <p>
-              समयक्रमसँगै शैक्षिक आवश्यकता र विद्यार्थीको चाहनाअनुसार
-              विद्यालयले आफ्नो शैक्षिक दायरा विस्तार गर्दै आएको छ।
-              विद्यालयको विकास यात्रामा शिक्षक, अभिभावक, विद्यार्थी,
-              पूर्वविद्यार्थी, विद्यालय व्यवस्थापन समिति तथा स्थानीय
-              समुदायको योगदान महत्वपूर्ण रहँदै आएको छ।
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Facilities */}
-      <section id="facilities" className="py-16 px-5">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-blue-900 text-center mb-4">
-            हाम्रा शैक्षिक तथा भौतिक सुविधाहरू
-          </h2>
-          <p className="text-gray-600 text-center mb-10">
-            विद्यार्थीको सिकाइ र सर्वाङ्गीण विकासका लागि उपलब्ध सुविधाहरू
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="facility-grid">
             {facilities.map((item) => (
-              <div
-                key={item.title}
-                className="border border-blue-100 rounded-xl p-7 shadow-sm hover:shadow-lg transition"
-              >
-                <div className="text-4xl mb-4">{item.icon}</div>
-                <h3 className="text-xl font-bold text-blue-900 mb-3">
-                  {item.title}
-                </h3>
-                <p className="text-gray-600 leading-7">
-                  {item.description}
-                </p>
+              <article className="facility-card" key={item.title}>
+                <div className="facility-icon">{item.icon}</div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <span className="card-arrow">↗</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="gallery-section section-pad" id="gallery">
+        <div className="container">
+          <div className="gallery-heading">
+            <div className="section-heading">
+              <span className="section-kicker">विद्यालयका झलकहरू</span>
+              <h2>हाम्रा <span>गतिविधिहरू</span></h2>
+            </div>
+            <p>विद्यालयका वास्तविक तस्बिरहरू र सम्झनाका झलकहरू।</p>
+          </div>
+
+          <div className="photo-grid">
+            {photos.map((photo, index) => (
+              <div className={`photo-item photo-${index + 1}`} key={photo}>
+                <img
+                  src={`/${photo}`}
+                  alt={`विद्यालयका गतिविधिहरूको तस्बिर ${index + 1}`}
+                  loading="lazy"
+                />
+                <div className="photo-caption">
+                  <span>विद्यालयका झलकहरू</span>
+                  <span>०{index + 1}</span>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Teachers */}
-      <section id="teachers" className="bg-blue-50 py-16 px-5">
-        <div className="max-w-6xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-blue-900 mb-5">
-            हाम्रा शिक्षकहरू
-          </h2>
-          <p className="text-gray-600 mb-9">
-            विद्यार्थीको उज्ज्वल भविष्य निर्माणमा समर्पित हाम्रो शिक्षक परिवार।
-          </p>
-
-          <div className="max-w-4xl mx-auto">
-            <Image
-              src="/899737776_1614346887378726_4253599577611905804_n.jfif"
-              alt="श्री जनता माध्यमिक विद्यालयका शिक्षकहरू"
-              width={960}
-              height={720}
-              className="w-full h-auto rounded-xl shadow-lg"
-            />
+      <section className="history-section">
+        <div className="container history-grid">
+          <div>
+            <span className="section-kicker">हाम्रो यात्रा</span>
+            <h2>समुदायसँगै अघि बढ्दै</h2>
+          </div>
+          <div>
+            <p>
+              विद्यालयको विकास यात्रामा शिक्षक, अभिभावक, विद्यार्थी,
+              पूर्वविद्यार्थी, विद्यालय व्यवस्थापन समिति तथा स्थानीय
+              समुदायको योगदान महत्वपूर्ण रहँदै आएको छ।
+            </p>
+            <p>
+              सबैको सहकार्य र सहभागिताबाट गुणस्तरीय शिक्षाको लक्ष्यतर्फ
+              हाम्रो यात्रा निरन्तर अघि बढिरहेको छ।
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-blue-950 text-white py-10 px-5">
-        <div className="max-w-6xl mx-auto text-center">
-          <h2 className="text-xl font-bold mb-3">
-            श्री जनता माध्यमिक विद्यालय
-          </h2>
-          <p>खुदुनाबारी, अर्जुनधारा–३, झापा, नेपाल</p>
-          <p className="text-blue-200 mt-3">
-            ज्ञान, सीप र संस्कारयुक्त शिक्षाको हाम्रो प्रतिबद्धता।
-          </p>
-          <div className="mt-6">
-            <Link href="/login" className="text-yellow-300 hover:underline">
-              विद्यालय पोर्टल लगइन
-            </Link>
+      <section className="contact-section section-pad" id="contact">
+        <div className="container contact-card">
+          <div>
+            <span className="section-kicker">हामीसँग जोडिनुहोस्</span>
+            <h2>विद्यालयबारे थप जानकारी चाहिन्छ?</h2>
+            <p>हामीसँग सम्पर्क गर्नुहोस् वा विद्यालयमा प्रत्यक्ष भ्रमण गर्नुहोस्।</p>
           </div>
-          <p className="text-sm text-blue-300 mt-8">
-            © {new Date().getFullYear()} श्री जनता माध्यमिक विद्यालय।
-            सर्वाधिकार सुरक्षित।
-          </p>
+          <div className="contact-address">
+            <strong>श्री जनता माध्यमिक विद्यालय</strong>
+            <span>खुदुनाबारी, अर्जुनधारा–३, झापा, नेपाल</span>
+          </div>
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <div className="container footer-inner">
+          <div className="footer-brand">
+            <img
+              src="/472311420_1044016231078464_8829769530092664857_n.jpg"
+              alt="विद्यालयको लोगो"
+            />
+            <div>
+              <strong>श्री जनता माध्यमिक विद्यालय</strong>
+              <span>खुदुनाबारी, झापा</span>
+            </div>
+          </div>
+          <p>© {new Date().getFullYear()} श्री जनता माध्यमिक विद्यालय। सर्वाधिकार सुरक्षित।</p>
+          <a href="#home">माथि जानुहोस् ↑</a>
         </div>
       </footer>
     </main>
   );
 }
+
