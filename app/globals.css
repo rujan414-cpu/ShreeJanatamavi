@@ -732,3 +732,18 @@ img {
     transition-duration: .01ms !important;
   }
 }
+
+.login-nav {
+  background: #d5a94e !important;
+  color: #102b46 !important;
+  padding: 10px 16px;
+  border-radius: 5px;
+  font-weight: 800 !important;
+  transition: all .3s ease;
+}
+
+.login-nav:hover {
+  background: #102b46 !important;
+  color: white !important;
+  transform: translateY(-2px);
+}
